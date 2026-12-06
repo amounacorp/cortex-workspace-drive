@@ -16,7 +16,11 @@ fichiers a la demande de Windows (visibles dans l'Explorateur, telecharges a l'o
 - Icones et logos : `theme/colored/CortexDrive-*`, `theme/colored/wizard_logo*`, `theme/cortexdrive.VisualElementsManifest.xml`,
   `admin/cortex/`.
 - Chaine de compilation : `.github/workflows/cortex-drive-windows.yml` (Craft, comme la chaine Windows de Nextcloud ;
-  `admin/cortex/patch_blueprint.py` adapte la recette d'installation). Les chaines d'origine sont retirees de cette branche.
+  `admin/cortex/patch_blueprint.py` adapte la recette d'installation : nom, editeur, icone, raccourci du menu Demarrer,
+  version). Les chaines d'origine sont retirees de cette branche.
+- Assistant de connexion : « Sign up » mene a l'inscription Cortex, « Self-host » est masque (`NEXTCLOUD.cmake`).
+- Traductions sous Windows : cherchees aussi dans `i18n/` a cote de `bin/`, ou l'installateur NSIS les place
+  (`src/gui/application.cpp`).
 
 Le code source de cette application reste public, conformement a la licence GPL-2.0.
 Nextcloud est une marque de Nextcloud GmbH ; cette application n'est ni affiliee ni approuvee par Nextcloud GmbH.

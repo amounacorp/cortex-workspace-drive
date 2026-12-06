@@ -152,3 +152,7 @@ endif()
 if (APPLE AND CMAKE_OSX_DEPLOYMENT_TARGET VERSION_GREATER_EQUAL 11.0)
     option( BUILD_FILE_PROVIDER_MODULE "Build the macOS virtual files File Provider module" OFF )
 endif()
+
+# Cortex : assistant de connexion. « Sign up » mene a l'inscription Cortex ; « Self-host » (guide Nextcloud) est masque.
+set( APPLICATION_SIGNUP_URL "https://app.cortexworkspace.app/inscription" CACHE STRING "Inscription Cortex Workspace" )
+option( WIZARD_HIDE_SELF_HOST_BUTTON "Hide the Self-host button in the account setup wizard" ON )

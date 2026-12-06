@@ -114,7 +114,12 @@ static const char optionsC[] =
             return devTrPath;
         }
 #if defined(Q_OS_WIN)
-        return QApplication::applicationDirPath() + QLatin1String("/i18n/");
+        // Cortex Workspace Drive : l'installateur (Craft, NSIS) place l'executable dans bin/ et les traductions a cote.
+        const QString besideExe = QApplication::applicationDirPath() + QLatin1String("/i18n/");
+        if (QDir(besideExe).exists()) {
+            return besideExe;
+        }
+        return QApplication::applicationDirPath() + QLatin1String("/../i18n/");
 #elif defined(Q_OS_MACOS)
         return QApplication::applicationDirPath() + QLatin1String("/../Resources/Translations"); // path defaults to app dir.
 #elif defined(Q_OS_UNIX)

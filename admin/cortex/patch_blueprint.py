@@ -7,12 +7,17 @@ Windows et pour la liste des executables gardes. Usage : python patch_blueprint.
 Rejouable : un fichier deja adapte est laisse tel quel.
 """
 import pathlib
+import re
 import sys
 
 root = pathlib.Path(sys.argv[1])
 recipes = [p for p in root.rglob("nextcloud-client.py") if p.parent.name == "nextcloud-client"]
 if not recipes:
     sys.exit(f"recette nextcloud-client introuvable sous {root}")
+
+# Version affichee dans « Programmes et fonctionnalites » (sinon le nom de la branche) : celle de VERSION.cmake.
+_v = (pathlib.Path(__file__).resolve().parents[2] / "VERSION.cmake").read_text(encoding="utf-8")
+VERSION = ".".join(re.search(rf"MIRALL_VERSION_{k} +(\d+)", _v).group(1) for k in ("MAJOR", "MINOR", "PATCH"))
 
 RECIPE = [
     ('self.description = "Nextcloud Desktop Client"', 'self.description = "Cortex Workspace Drive"'),
@@ -24,7 +29,9 @@ RECIPE = [
      '        self.defines["productname"] = "Cortex Workspace Drive"\n'
      '        self.defines["display_name"] = "Cortex Workspace Drive"\n'
      '        self.defines["website"] = "https://cortexworkspace.app"\n'
-     '        self.defines["icon"] = os.path.join(str(self.sourceDir()), "admin", "cortex", "cortex-drive.ico")'),
+     '        self.defines["icon"] = os.path.join(str(self.sourceDir()), "admin", "cortex", "cortex-drive.ico")\n'
+     '        self.defines["executable"] = r"bin\\cortexdrive.exe"  # raccourci du menu Demarrer\n'
+     f'        self.defines["version"] = "{VERSION}"'),
     ('self.applicationExecutable = "nextcloud"', 'self.applicationExecutable = "cortexdrive"'),
 ]
 BLACKLIST = [("bin/(?!(nextcloud|nextcloudcmd|", "bin/(?!(cortexdrive|cortexdrivecmd|")]

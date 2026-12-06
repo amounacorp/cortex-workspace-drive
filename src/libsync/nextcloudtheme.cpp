@@ -27,7 +27,7 @@ NextcloudTheme::NextcloudTheme()
 
 QString NextcloudTheme::wizardUrlHint() const
 {
-    return QStringLiteral("https://try.nextcloud.com");
+    return QStringLiteral("https://app.cortexworkspace.app/drive"); // Cortex : exemple affiche si le champ est vide
 }
 
 }

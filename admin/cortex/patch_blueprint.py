@@ -32,6 +32,9 @@ BLACKLIST = [("bin/(?!(nextcloud|nextcloudcmd|", "bin/(?!(cortexdrive|cortexdriv
 
 def patch(path, pairs):
     text = path.read_text(encoding="utf-8")
+    # La recette n'importe pas toujours os, utilise par le chemin de l'icone et la liste des exclusions.
+    if path.suffix == ".py" and not any(l.strip() == "import os" for l in text.splitlines()):
+        text = "import os" + chr(10) + text
     for old, new in pairs:
         if new in text:
             continue

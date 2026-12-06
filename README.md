@@ -1,3 +1,5 @@
+> **Cortex Workspace Drive** : cette branche `cortex` est le client de synchronisation de Cortex Workspace (Amouna Corp), construit a partir du client Nextcloud. Voir [CORTEX.md](CORTEX.md).
+
 <!--
   - SPDX-FileCopyrightText: 2017 Nextcloud GmbH and Nextcloud contributors
   - SPDX-FileCopyrightText: 2011 Nextcloud GmbH and Nextcloud contributors

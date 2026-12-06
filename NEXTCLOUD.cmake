@@ -20,7 +20,7 @@ endif()
 set( APPLICATION_CONFIG_NAME "${APPLICATION_EXECUTABLE}" )
 set( APPLICATION_DOMAIN     "cortexworkspace.app" )
 set( APPLICATION_VENDOR     "Amouna Corp" )
-set( APPLICATION_UPDATE_URL "" CACHE STRING "URL for updater" )
+set( APPLICATION_UPDATE_URL "https://app.cortexworkspace.app/drive/mises-a-jour/" CACHE STRING "URL for updater (inutilisee : BUILD_UPDATER est coupe)" )
 set( APPLICATION_HELP_URL   "https://cortexworkspace.app/#faq" CACHE STRING "URL for the help menu" )
 
 # Default macOS builds (Nextcloud + NextcloudDev) use the Icon Composer (.icon)
